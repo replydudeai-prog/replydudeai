@@ -1,0 +1,114 @@
+{
+  "name": "replydude",
+  "version": "7.2.5",
+  "description": "Automation tool that monitors social media accounts, fetches their newest posts on a schedule, and replies with AI-generated comments.",
+  "type": "module",
+  "main": "dist/app/main.js",
+  "scripts": {
+    "server": "cd backend && npm start",
+    "server:dev": "cd backend && npm run dev",
+    "server:build": "cd backend && npm run build",
+    "server:install": "cd backend && npm install",
+    "admin:dev": "cd admin && npm run dev",
+    "admin:build": "cd admin && npm run build",
+    "landing:dev": "cd landing && VITE_SOLANA_ENV=dev npx vite --host",
+    "landing:build": "cd landing && VITE_SOLANA_ENV=prod npm run build",
+    "contracts:local": "cd contracts && ./deploy.sh localnet",
+    "contracts:devnet": "cd contracts && ./deploy.sh devnet",
+    "contracts:mainnet": "cd contracts && ./deploy.sh mainnet",
+    "contracts:test": "cd contracts && anchor test",
+    "fund:sol": "cd contracts && ./scripts/fund.sh sol",
+    "fund:usdt": "cd contracts && ./scripts/fund.sh usdt",
+    "dev": "npm run build:ts && concurrently -n tsc,electron -c blue,green \"tsc -w --preserveWatchOutput\" \"electronmon .\"",
+    "gui": "npm run build:ts && electron .",
+    "build:ts": "tsc",
+    "clean:dist": "node scripts/clean-dist.js",
+    "build:exe": "npm run clean:dist && npm run build:ts && electron-builder --win --x64",
+    "build:linux": "npm run clean:dist && npm run build:ts && electron-builder --linux --x64",
+    "build:release": "npm run clean:dist && npm run build:ts && electron-builder --linux --x64 && electron-builder --win --x64"
+  },
+  "keywords": [],
+  "author": "ReplyDude",
+  "homepage": "https://replydude.ai",
+  "license": "ISC",
+  "dependencies": {
+    "@walletconnect/sign-client": "^2.23.9",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "electron-updater": "^6.8.3",
+    "gallery-dl": "^1.0.2",
+    "puppeteer": "^24.39.1",
+    "qrcode": "^1.5.4",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/node": "^25.5.0",
+    "@types/qrcode": "^1.5.6",
+    "concurrently": "^9.2.1",
+    "easymde": "^2.20.0",
+    "electron": "^41.0.2",
+    "electron-builder": "^26.8.1",
+    "electronmon": "^2.0.4",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  },
+  "electronmon": {
+    "patterns": [
+      "dist/**",
+      "app/renderer/**",
+      "app/preload.cjs"
+    ],
+    "ignore": [
+      "contracts/**",
+      "landing/**",
+      "backend/**",
+      "admin/**",
+      "node_modules/**"
+    ]
+  },
+  "build": {
+    "appId": "ai.replydude.app",
+    "productName": "ReplyDude",
+    "icon": "build/icon.png",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "dist/**",
+      "app/renderer/**",
+      "app/preload.cjs",
+      "package.json",
+      "node_modules/**",
+      "README.md",
+      "config.example.json",
+      "config.linux.example.json",
+      "state.example.json"
+    ],
+    "extraResources": [
+      {
+        "from": "bin",
+        "to": "bin",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "maintainer": "ReplyDude <noreply@replydude.ai>"
+    },
+    "publish": {
+      "provider": "generic",
+      "url": "https://gitlab.com/api/v4/projects/80502258/packages/generic/release/latest"
+    }
+  }
+}

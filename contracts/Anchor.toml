@@ -1,0 +1,22 @@
+[features]
+seeds = false
+skip-lint = false
+
+[programs.localnet]
+replydude_payments = "FsS7Rn814FJtAuhf5VAJkfYj6NUWAZ6uPAZcgBN6uriN"
+
+[programs.devnet]
+replydude_payments = "FsS7Rn814FJtAuhf5VAJkfYj6NUWAZ6uPAZcgBN6uriN"
+
+[programs.mainnet]
+replydude_payments = "FsS7Rn814FJtAuhf5VAJkfYj6NUWAZ6uPAZcgBN6uriN"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"

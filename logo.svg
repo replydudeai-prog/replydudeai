@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="620" height="220" viewBox="0 0 620 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Stylized "R" icon -->
+  <path d="M78 165 L78 55 L165 55 L165 88 L105 88 L165 125 L165 165 L78 165 Z" fill="#111111"/>
+  
+  <!-- Curved reply swoosh -->
+  <path d="M185 115 Q255 45 325 115 Q255 185 185 115" fill="none" stroke="#111111" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Text: replydude.ai -->
+  <text 
+    x="370" 
+    y="172" 
+    font-family="Arial Black, Helvetica, sans-serif" 
+    font-size="82" 
+    font-weight="900" 
+    fill="#111111" 
+    letter-spacing="-3px"
+    style="paint-order: stroke; stroke: #111111; stroke-width: 4;">
+    replydude.ai
+  </text>
+</svg>

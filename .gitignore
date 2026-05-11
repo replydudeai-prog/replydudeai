@@ -1,0 +1,15 @@
+node_modules/
+.env
+config.json
+profile/
+*.log
+dist/
+X Automation Setup.exe
+.claude
+downloads
+
+# Contracts
+contracts/target/
+contracts/test-ledger/
+contracts/.anchor/test-ledger/
+contracts/scripts/check-balance.js

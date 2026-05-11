@@ -1,0 +1,62 @@
+{
+  "platforms": {
+    "x": true,
+    "instagram": false
+  },
+  "accounts": [
+    {
+      "handle": "famousAccount1",
+      "enabled": true,
+      "instructions": [
+        "Make the reply short and funny (1-2 sentences).",
+        "No hashtags.",
+        "Do not mention that you are an AI."
+      ]
+    }
+  ],
+  "search": {
+    "enabled": false,
+    "keywords": [
+      { "term": "steam deck", "enabled": true }
+    ],
+    "only_within_lookback": true,
+    "lookback_hours": 24,
+    "query_mode": "any",
+    "instructions": [
+      "Keep it short and relevant to the post."
+    ],
+    "max_comments_per_session": 5
+  },
+  "timing": {
+    "comment_interval_seconds": {
+      "min": 3600,
+      "max": 18000
+    }
+  },
+  "ai": {
+    "provider": "anthropic",
+    "api_key": "YOUR_API_KEY_HERE",
+    "fallback_messages": [
+      "Love this.",
+      "This is such a good point.",
+      "Interesting take — curious to see what happens next."
+    ],
+    "model": "claude-sonnet-4-5",
+    "temperature": 0.8,
+    "max_output_tokens": 120
+  },
+  "behavior": {
+    "comment_on_only_new_posts": true,
+    "max_comments_per_account_per_day": 10
+  },
+  "puppeteer": {
+    "headless": false,
+    "browser": "chrome",
+    "useDefaultBrowserProfile": true,
+    "executablePath": "",
+    "userDataDir": "",
+    "profileDirectory": "Default",
+    "killRunningBrowserOnStart": false,
+    "slowMoMs": 0
+  }
+}

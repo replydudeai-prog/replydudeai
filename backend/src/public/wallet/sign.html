@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReplyDude - Wallet Login</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, system-ui, sans-serif;
+    background: #111113; color: #e4e4e7;
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    background: #1a1a1e; border: 1px solid rgba(255,255,255,.08);
+    border-radius: 16px; padding: 32px; max-width: 380px; width: 100%;
+    text-align: center;
+  }
+  .logo { margin: 0 auto 4px; width: 60px; height: 54px; background-color: #2563eb; -webkit-mask: url(/wallet/logo.svg) no-repeat center / contain; mask: url(/wallet/logo.svg) no-repeat center / contain; }
+  .subtitle { font-size: 13px; color: #85858d; margin-bottom: 24px; }
+  .section-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: #85858d; margin-bottom: 8px; }
+  .btn {
+    width: 100%; padding: 12px; border: 1px solid rgba(255,255,255,.08);
+    border-radius: 10px; background: rgba(255,255,255,.04); color: #e4e4e7;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: background .15s, border-color .15s; margin-bottom: 8px;
+    text-decoration: none;
+  }
+  .btn:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.14); }
+  .btn:disabled { opacity: .4; pointer-events: none; }
+  .btn-icon { width: 20px; height: 20px; }
+  .btn-small { font-size: 12px; padding: 8px; }
+  .divider { display: flex; align-items: center; gap: 10px; margin: 16px 0; font-size: 11px; color: #85858d; }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,.08); }
+  .status { margin-top: 16px; font-size: 13px; padding: 12px; border-radius: 8px; }
+  .status-error { background: rgba(239,68,68,.1); color: #f87171; border: 1px solid rgba(239,68,68,.2); }
+  .status-success { background: rgba(34,197,94,.1); color: #4ade80; border: 1px solid rgba(34,197,94,.2); }
+  .status-loading { background: rgba(37,99,235,.1); color: #7da8f0; border: 1px solid rgba(37,99,235,.2); }
+  .hint { margin-top: 16px; font-size: 11px; color: #85858d; line-height: 1.6; }
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(37,99,235,.3); border-top-color: #2563eb; border-radius: 50%; animation: spin .7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .open-links { display: flex; flex-direction: column; gap: 6px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo"></div>
+  <div class="subtitle">Connect your wallet to sign in</div>
+
+  <!-- Direct connect (works when opened in wallet browser) -->
+  <div id="directButtons" style="display:none;">
+    <button class="btn" onclick="connectEVM()" id="evmBtn">
+      <svg class="btn-icon" viewBox="0 0 784 784" fill="none"><path d="M392 784c216.5 0 392-175.5 392-392S608.5 0 392 0 0 175.5 0 392s175.5 392 392 392z" fill="#627EEA"/><path d="M392.1 96.5v217.8L580 397.4 392.1 96.5z" fill="#fff" fill-opacity=".6"/><path d="M392.1 96.5 204 397.4l188.1-83.1V96.5z" fill="#fff"/><path d="M392.1 536.6v150.9L580.2 428.5 392.1 536.6z" fill="#fff" fill-opacity=".6"/><path d="M392.1 687.5V536.5L204 428.5l188.1 259z" fill="#fff"/><path d="m392.1 505.5 188-108.1-188-83.1v191.2z" fill="#fff" fill-opacity=".2"/><path d="m204 397.4 188.1 108.1V314.3L204 397.4z" fill="#fff" fill-opacity=".6"/></svg>
+      EVM Wallet
+    </button>
+    <button class="btn" onclick="connectSolana()" id="solBtn">
+      <svg class="btn-icon" viewBox="0 0 397 311"><defs><linearGradient id="sg" x1="360" y1="10" x2="141" y2="312" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient></defs><path d="M64.6 237.9c2.4-2.4 5.7-3.8 9.2-3.8h317.4c5.8 0 8.7 7 4.6 11.1l-62.7 62.7c-2.4 2.4-5.7 3.8-9.2 3.8H6.5c-5.8 0-8.7-7-4.6-11.1l62.7-62.7z" fill="url(#sg)"/><path d="M64.6 3.8C67.1 1.4 70.4 0 73.8 0h317.4c5.8 0 8.7 7 4.6 11.1l-62.7 62.7c-2.4 2.4-5.7 3.8-9.2 3.8H6.5c-5.8 0-8.7-7-4.6-11.1L64.6 3.8z" fill="url(#sg)"/><path d="M333.1 120.1c-2.4-2.4-5.7-3.8-9.2-3.8H6.5c-5.8 0-8.7 7-4.6 11.1l62.7 62.7c2.4 2.4 5.7 3.8 9.2 3.8h317.4c5.8 0 8.7-7 4.6-11.1l-62.7-62.7z" fill="url(#sg)"/></svg>
+      Solana Wallet
+    </button>
+  </div>
+
+  <!-- Deep links (shown when no wallet detected — opens URL in wallet app) -->
+  <div id="deepLinks">
+    <div class="section-label">Open in wallet app</div>
+    <div class="open-links">
+      <a class="btn btn-small" id="metamaskLink" href="#">
+        <svg class="btn-icon" viewBox="0 0 784 784" fill="none"><path d="M392 784c216.5 0 392-175.5 392-392S608.5 0 392 0 0 175.5 0 392s175.5 392 392 392z" fill="#627EEA"/><path d="M392.1 96.5v217.8L580 397.4 392.1 96.5z" fill="#fff" fill-opacity=".6"/><path d="M392.1 96.5 204 397.4l188.1-83.1V96.5z" fill="#fff"/></svg>
+        Open in MetaMask
+      </a>
+      <a class="btn btn-small" id="phantomLink" href="#">
+        <svg class="btn-icon" viewBox="0 0 397 311"><defs><linearGradient id="sg2" x1="360" y1="10" x2="141" y2="312" gradientUnits="userSpaceOnUse"><stop stop-color="#AB9FF2"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><path d="M64.6 237.9c2.4-2.4 5.7-3.8 9.2-3.8h317.4c5.8 0 8.7 7 4.6 11.1l-62.7 62.7c-2.4 2.4-5.7 3.8-9.2 3.8H6.5c-5.8 0-8.7-7-4.6-11.1l62.7-62.7z" fill="url(#sg2)"/><path d="M64.6 3.8C67.1 1.4 70.4 0 73.8 0h317.4c5.8 0 8.7 7 4.6 11.1l-62.7 62.7c-2.4 2.4-5.7 3.8-9.2 3.8H6.5c-5.8 0-8.7-7-4.6-11.1L64.6 3.8z" fill="url(#sg2)"/><path d="M333.1 120.1c-2.4-2.4-5.7-3.8-9.2-3.8H6.5c-5.8 0-8.7 7-4.6 11.1l62.7 62.7c2.4 2.4 5.7 3.8 9.2 3.8h317.4c5.8 0 8.7-7 4.6-11.1l-62.7-62.7z" fill="url(#sg2)"/></svg>
+        Open in Phantom
+      </a>
+      <a class="btn btn-small" id="trustLink" href="#">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="#0500FF"><path d="M12 1.5c-1.5 2.5-5 4-9.5 4.5 0 7 2.5 13 9.5 16.5 7-3.5 9.5-9.5 9.5-16.5C17 5.5 13.5 4 12 1.5z"/></svg>
+        Open in Trust Wallet
+      </a>
+    </div>
+
+    <div class="divider">or connect directly</div>
+
+    <button class="btn btn-small" onclick="tryDirectConnect('evm')">Connect EVM Wallet</button>
+    <button class="btn btn-small" onclick="tryDirectConnect('solana')">Connect Solana Wallet</button>
+  </div>
+
+  <div id="statusEl"></div>
+
+  <div class="hint" id="hintEl">
+    Tap a wallet app above to open this page in its built-in browser, where signing works automatically.
+  </div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const sessionId = params.get("s");
+const pageUrl = window.location.href;
+let challenge = "";
+
+async function init() {
+  if (!sessionId) { showStatus("error", "Invalid link — no session ID"); return; }
+
+  // Set deep links
+  const encoded = encodeURIComponent(pageUrl);
+  document.getElementById("metamaskLink").href = `https://metamask.app.link/dapp/${pageUrl.replace(/^https?:\/\//, "")}`;
+  document.getElementById("phantomLink").href = `https://phantom.app/ul/browse/${encoded}`;
+  document.getElementById("trustLink").href = `https://link.trustwallet.com/open_url?coin_id=60&url=${encoded}`;
+
+  // If wallet is already available (opened in wallet browser), show direct buttons
+  if (window.ethereum || window.solana || window.phantom?.solana || window.solflare) {
+    document.getElementById("directButtons").style.display = "";
+    document.getElementById("deepLinks").style.display = "none";
+    document.getElementById("hintEl").style.display = "none";
+  }
+
+  try {
+    const res = await fetch(`/api/wallet/challenge-info?s=${sessionId}`);
+    const data = await res.json();
+    if (!res.ok) { showStatus("error", data.error || "Challenge expired"); return; }
+    challenge = data.challenge;
+  } catch (e) {
+    showStatus("error", "Failed to load challenge");
+  }
+}
+
+function showStatus(type, msg) {
+  document.getElementById("statusEl").innerHTML = `<div class="status status-${type}">${msg}</div>`;
+}
+
+function tryDirectConnect(type) {
+  if (type === "evm") {
+    if (!window.ethereum) { showStatus("error", "No EVM wallet detected. Use the wallet app links above to open this page in your wallet."); return; }
+    connectEVM();
+  } else {
+    const provider = window.solana || window.phantom?.solana || window.solflare;
+    if (!provider) { showStatus("error", "No Solana wallet detected. Use the wallet app links above to open this page in your wallet."); return; }
+    connectSolana();
+  }
+}
+
+async function connectEVM() {
+  const btn = document.getElementById("evmBtn");
+  if (btn) btn.disabled = true;
+  showStatus("loading", '<span class="spinner"></span> Connecting...');
+  try {
+    const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+    const address = accounts[0];
+    showStatus("loading", '<span class="spinner"></span> Sign the message in your wallet...');
+    const signature = await window.ethereum.request({ method: "personal_sign", params: [challenge, address] });
+    await verify(address, signature, "evm");
+  } catch (e) {
+    showStatus("error", e.message || "Connection failed");
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function connectSolana() {
+  const provider = window.solana || window.phantom?.solana || window.solflare;
+  const btn = document.getElementById("solBtn");
+  if (btn) btn.disabled = true;
+  showStatus("loading", '<span class="spinner"></span> Connecting...');
+  try {
+    const resp = await provider.connect();
+    const address = resp.publicKey.toString();
+    showStatus("loading", '<span class="spinner"></span> Sign the message in your wallet...');
+    const encoded = new TextEncoder().encode(challenge);
+    const { signature } = await provider.signMessage(encoded, "utf8");
+    const bs58Chars = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+    function toBase58(bytes) {
+      let num = BigInt(0);
+      for (const b of bytes) num = num * 256n + BigInt(b);
+      let str = "";
+      while (num > 0n) { str = bs58Chars[Number(num % 58n)] + str; num /= 58n; }
+      for (const b of bytes) { if (b === 0) str = "1" + str; else break; }
+      return str || "1";
+    }
+    const sigBase58 = toBase58(signature);
+    await verify(address, sigBase58, "solana");
+  } catch (e) {
+    showStatus("error", e.message || "Connection failed");
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function verify(address, signature, chain) {
+  showStatus("loading", '<span class="spinner"></span> Verifying...');
+  try {
+    const res = await fetch("/api/wallet/verify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sessionId, address, signature, chain }),
+    });
+    const data = await res.json();
+    if (data.ok) {
+      showStatus("success", "Signed in! You can return to the app now.");
+      document.getElementById("directButtons").style.display = "none";
+      document.getElementById("deepLinks").style.display = "none";
+      document.getElementById("hintEl").style.display = "none";
+    } else {
+      showStatus("error", data.error || "Verification failed");
+    }
+  } catch (e) {
+    showStatus("error", "Network error");
+  }
+}
+
+init();
+</script>
+</body>
+</html>

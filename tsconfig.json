@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "outDir": "dist",
+    "rootDir": ".",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true
+  },
+  "include": ["src/**/*", "app/main.ts", "app/bot-worker.ts", "app/debug-worker.ts", "app/engagement-worker.ts", "app/notification-worker.ts", "scripts/**/*"],
+  "exclude": ["node_modules", "dist"]
+}

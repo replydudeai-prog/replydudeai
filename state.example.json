@@ -1,0 +1,11 @@
+{
+  "accounts": {
+    "famousAccount1": {
+      "lastCommentedPostId": null,
+      "commentsToday": {
+        "date": null,
+        "count": 0
+      }
+    }
+  }
+}
